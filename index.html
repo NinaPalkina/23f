@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>С 23 февраля!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Arial', 'Helvetica', sans-serif;
+        }
+
+        /* ТВОЁ ИЗОБРАЖЕНИЕ НА ВЕСЬ ЭКРАН */
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+          background: radial-gradient(circle at 30% 30%, #0b3d2e, #1a5a3a, #2e8b57), linear-gradient(135deg, #134b3a, #0a3a2a);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 1;
+        }
+
+        /* Затемнение для читаемости текста */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 2;
+        }
+
+        /* ДЕКОРАТИВНЫЕ ЭЛЕМЕНТЫ (Георгиевская ленточка) */
+        .ribbon-decoration {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 150px;
+            height: 60px;
+            background: linear-gradient(45deg, #000 25%, #ff8c00 25%, #ff8c00 50%, #000 50%, #000 75%, #ff8c00 75%);
+            background-size: 20px 20px;
+            border-radius: 10px;
+            transform: rotate(-15deg);
+            z-index: 5;
+            opacity: 0.8;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .star-decoration {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            font-size: 60px;
+            color: gold;
+            text-shadow: 0 0 20px orange;
+            z-index: 5;
+            opacity: 0.6;
+            animation: starShine 3s infinite;
+        }
+
+        @keyframes starShine {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); text-shadow: 0 0 30px gold; }
+        }
+
+        /* КНОПКА */
+        .button-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .surprise-btn {
+            background: linear-gradient(135deg, #2c3e50, #34495e, #2c3e50);
+            border: 3px solid #ff8c00;
+            color: white;
+            font-size: clamp(20px, 5vw, 28px);
+            font-weight: bold;
+            padding: 15px 30px;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #1a252f, 0 10px 30px rgba(0,0,0,0.5);
+            transition: all 0.1s ease;
+            text-shadow: 1px 1px 2px black;
+            letter-spacing: 2px;
+            animation: militaryPulse 2s infinite;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .surprise-btn::before {
+            content: '★';
+            position: absolute;
+            left: -20px;
+            top: -10px;
+            font-size: 40px;
+            color: rgba(255,140,0,0.3);
+            transform: rotate(15deg);
+        }
+
+        .surprise-btn::after {
+            content: '★';
+            position: absolute;
+            right: -20px;
+            bottom: -10px;
+            font-size: 40px;
+            color: rgba(255,140,0,0.3);
+            transform: rotate(-15deg);
+        }
+
+        @keyframes militaryPulse {
+            0% { transform: scale(1); box-shadow: 0 8px 0 #1a252f, 0 10px 30px rgba(0,0,0,0.5); }
+            50% { transform: scale(1.03); box-shadow: 0 10px 0 #1a252f, 0 15px 40px rgba(255,140,0,0.3); border-color: #ffd700; }
+            100% { transform: scale(1); box-shadow: 0 8px 0 #1a252f, 0 10px 30px rgba(0,0,0,0.5); }
+        }
+
+        .surprise-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 3px 0 #1a252f, 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* ПОЗДРАВЛЕНИЕ */
+        .message-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            text-align: center;
+            width: 90%;
+            max-width: 800px;
+            pointer-events: none;
+        }
+
+        .congrats-message {
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.7), rgba(52, 73, 94, 0.8));
+            backdrop-filter: blur(8px);
+            color: white;
+            font-size: clamp(20px, 6vw, 48px);
+            font-weight: 900;
+            padding: clamp(20px, 5vw, 40px) clamp(15px, 4vw, 60px);
+            border-radius: 30px;
+            border: 3px solid #ff8c00;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-shadow: 2px 2px 0 #000;
+            transform: scale(0);
+            opacity: 0;
+            transition: all 0.3s;
+            line-height: 1.4;
+            word-break: break-word;
+            position: relative;
+        }
+
+        .congrats-message::before {
+            content: '★';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            color: gold;
+            text-shadow: 0 0 20px orange;
+        }
+
+        .congrats-message.show {
+            transform: scale(1);
+            opacity: 1;
+            animation: messagePop 0.5s ease-out;
+        }
+
+        @keyframes messagePop {
+            0% { transform: scale(0) rotate(-5deg); opacity: 0; }
+            80% { transform: scale(1.05) rotate(1deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+
+        /* ШАРИКИ в военном стиле */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: clamp(40px, 10vw, 60px);
+            height: clamp(55px, 14vw, 80px);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: floatUp 8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            z-index: 15;
+            cursor: pointer;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));
+            transition: transform 0.2s;
+            border: 2px solid rgba(255,215,0,0.3);
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 15%;
+            width: 30%;
+            height: 30%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(255,255,255,0.1));
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .balloon .string {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: clamp(20px, 5vw, 30px);
+            background: linear-gradient(to bottom, rgba(255,215,0,0.8), rgba(255,215,0,0.3));
+            z-index: 1;
+        }
+
+        .balloon .star-tag {
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 16px;
+            color: gold;
+            text-shadow: 0 0 5px orange;
+            z-index: 3;
+        }
+
+        /* Военные расцветки для шариков */
+        .balloon.military-1 { background: linear-gradient(135deg, #2c3e50, #34495e); }
+        .balloon.military-2 { background: linear-gradient(135deg, #556b2f, #6b8e23); }
+        .balloon.military-3 { background: linear-gradient(135deg, #8b4513, #a0522d); }
+        .balloon.military-4 { background: linear-gradient(135deg, #2f4f4f, #3a6b6b); }
+        .balloon.military-5 { background: linear-gradient(135deg, #4a4a4a, #5f5f5f); }
+        .balloon.military-6 { background: linear-gradient(135deg, #8b0000, #a52a2a); }
+        .balloon.military-7 { background: linear-gradient(135deg, #ff8c00, #ffa500); }
+        .balloon.military-8 { background: linear-gradient(135deg, #556b2f, #6b8e23, #2c3e50); }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(20deg) scale(0.9); opacity: 0.9; }
+        }
+
+        .balloon.pop {
+            animation: pop 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.8; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        /* САЛЮТ (праздничный, но со звёздами) */
+        .firework-particle {
+            position: absolute;
+            width: clamp(4px, 2vw, 8px);
+            height: clamp(4px, 2vw, 8px);
+            border-radius: 50%;
+            animation: explode 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            filter: drop-shadow(0 0 5px currentColor);
+        }
+
+        .firework-particle.star {
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            border-radius: 0;
+        }
+
+        @keyframes explode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0.2); opacity: 0; }
+        }
+
+        .confetti {
+            position: absolute;
+            width: clamp(6px, 2vw, 10px);
+            height: clamp(12px, 4vw, 20px);
+            opacity: 0.9;
+            animation: confettiFall 3s linear forwards;
+            z-index: 90;
+            pointer-events: none;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(120vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Кнопка закрытия */
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(44, 62, 80, 0.8);
+            backdrop-filter: blur(5px);
+            border: 2px solid #ff8c00;
+            width: clamp(40px, 10vw, 50px);
+            height: clamp(40px, 10vw, 50px);
+            border-radius: 50%;
+            font-size: clamp(24px, 6vw, 30px);
+            cursor: pointer;
+            z-index: 40;
+            display: none;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.1s;
+            line-height: 1;
+        }
+
+        .close-btn:active {
+            transform: scale(0.9);
+        }
+
+        .close-btn.show {
+            display: block;
+        }
+
+        /* Дата */
+        .date {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            color: rgba(255,255,255,0.8);
+            font-size: clamp(12px, 3vw, 16px);
+            z-index: 5;
+            text-shadow: 1px 1px 2px black;
+            background: rgba(0,0,0,0.3);
+            padding: 5px 15px;
+            border-radius: 30px;
+            border: 1px solid #ff8c00;
+        }
+
+        /* Специально для телефонов */
+        @media (max-width: 600px) {
+            .congrats-message {
+                font-size: 22px;
+                padding: 25px 15px;
+            }
+            .ribbon-decoration {
+                width: 100px;
+                height: 40px;
+            }
+            .star-decoration {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Твоё изображение -->
+    <div class="background" id="background"></div>
+    <div class="overlay"></div>
+
+    <!-- Декоративные элементы -->
+    <div class="ribbon-decoration"></div>
+    <div class="star-decoration">⭐</div>
+
+    <!-- Кнопка -->
+    <div class="button-container">
+        <button class="surprise-btn" id="surpriseBtn">С 23 февраля! 🎖️</button>
+    </div>
+
+    <!-- Поздравление -->
+    <div class="message-container" id="messageContainer">
+        <div class="congrats-message" id="congratsMessage">
+            С 23 февраля! 🎖️
+        </div>
+    </div>
+
+    <!-- Кнопка закрытия -->
+    <button class="close-btn" id="closeBtn">✖</button>
+    
+    <!-- Дата -->
+    <div class="date">23 февраля</div>
+
+    <script>
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const congratsMessage = document.getElementById('congratsMessage');
+        const closeBtn = document.getElementById('closeBtn');
+
+        // Военные шарики
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+            
+            // Военные классы
+            const militaryClasses = [
+                'military-1', 'military-2', 'military-3', 
+                'military-4', 'military-5', 'military-6',
+                'military-7', 'military-8'
+            ];
+            
+            balloon.classList.add(militaryClasses[Math.floor(Math.random() * militaryClasses.length)]);
+            
+            balloon.style.left = Math.random() * 90 + '%';
+            
+            const scale = 0.6 + Math.random() * 0.8;
+            balloon.style.transform = `scale(${scale})`;
+            
+            // Верёвочка
+            const string = document.createElement('div');
+            string.classList.add('string');
+            balloon.appendChild(string);
+            
+            // Звёздочка
+            const starTag = document.createElement('div');
+            starTag.classList.add('star-tag');
+            starTag.innerHTML = '★';
+            balloon.appendChild(starTag);
+            
+            // Лопание шариков
+            balloon.addEventListener('click', function(e) {
+                e.stopPropagation();
+                this.classList.add('pop');
+                
+                // Мини-конфетти
+                for (let i = 0; i < 8; i++) {
+                    const miniConfetti = document.createElement('div');
+                    miniConfetti.classList.add('confetti');
+                    miniConfetti.style.left = this.style.left;
+                    miniConfetti.style.background = '#ff8c00';
+                    miniConfetti.style.width = '6px';
+                    miniConfetti.style.height = '12px';
+                    miniConfetti.style.animation = `confettiFall 1s ease-in forwards`;
+                    miniConfetti.style.animationDelay = Math.random() * 0.2 + 's';
+                    document.body.appendChild(miniConfetti);
+                    
+                    setTimeout(() => {
+                        miniConfetti.remove();
+                    }, 1000);
+                }
+                
+                setTimeout(() => {
+                    this.remove();
+                }, 300);
+            });
+            
+            document.body.appendChild(balloon);
+            
+            setTimeout(() => {
+                if (balloon.parentNode) {
+                    balloon.remove();
+                }
+            }, 8000);
+        }
+
+        // Салют со звёздами
+        function createFirework(x, y) {
+            const firework = document.createElement('div');
+            firework.classList.add('firework');
+            firework.style.left = x + 'px';
+            firework.style.top = y + 'px';
+            
+            const colors = [
+                '#ff8c00', '#ffd700', '#ff4500', '#ff6347',
+                '#daa520', '#cd853f', '#b8860b', '#d2691e'
+            ];
+            
+            const particleCount = 40;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('firework-particle');
+                
+                if (Math.random() > 0.7) {
+                    particle.classList.add('star');
+                }
+                
+                const angle = (i / particleCount) * Math.PI * 2;
+                const distance = 100 + Math.random() * 200;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                particle.style.setProperty('--tx', tx + 'px');
+                particle.style.setProperty('--ty', ty + 'px');
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.left = '50%';
+                particle.style.top = '50%';
+                particle.style.width = (6 + Math.random() * 10) + 'px';
+                particle.style.height = (6 + Math.random() * 10) + 'px';
+                particle.style.animationDelay = Math.random() * 0.2 + 's';
+                
+                firework.appendChild(particle);
+            }
+            
+            document.body.appendChild(firework);
+            
+            setTimeout(() => {
+                firework.remove();
+            }, 2000);
+        }
+
+        // Запуск салюта
+        function launchFireworks() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight * 0.5;
+                    createFirework(x, y);
+                }, i * 150);
+            }
+            
+            // Конфетти
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.left = Math.random() * 100 + '%';
+                    
+                    if (Math.random() > 0.5) {
+                        confetti.style.background = '#ff8c00';
+                        confetti.style.borderRadius = '50%';
+                        confetti.style.width = '8px';
+                        confetti.style.height = '8px';
+                    } else {
+                        confetti.style.background = '#ffd700';
+                        confetti.style.width = '6px';
+                        confetti.style.height = '16px';
+                        confetti.style.clipPath = 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)';
+                    }
+                    
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }, i * 30);
+            }
+        }
+
+        let messageTimeout;
+
+        surpriseBtn.addEventListener('click', () => {
+            surpriseBtn.style.opacity = '0';
+            setTimeout(() => {
+                surpriseBtn.style.display = 'none';
+            }, 300);
+
+            congratsMessage.classList.add('show');
+            closeBtn.classList.add('show');
+            
+            // Запускаем 30 шариков
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    createBalloon();
+                }, i * 100);
+            }
+
+            if (messageTimeout) clearTimeout(messageTimeout);
+            messageTimeout = setTimeout(() => {
+                congratsMessage.classList.remove('show');
+                closeBtn.classList.remove('show');
+                
+                launchFireworks();
+                
+                setTimeout(() => {
+                    surpriseBtn.style.display = 'block';
+                    setTimeout(() => {
+                        surpriseBtn.style.opacity = '1';
+                    }, 50);
+                }, 3000);
+            }, 10000); // 10 секунд
+        });
+
+        closeBtn.addEventListener('click', () => {
+            congratsMessage.classList.remove('show');
+            closeBtn.classList.remove('show');
+            
+            if (messageTimeout) clearTimeout(messageTimeout);
+            
+            launchFireworks();
+            
+            surpriseBtn.style.display = 'block';
+            setTimeout(() => {
+                surpriseBtn.style.opacity = '1';
+            }, 50);
+        });
+
+        // Несколько шариков при загрузке
+        window.addEventListener('load', () => {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createBalloon();
+                }, i * 300);
+            }
+        });
+    </script>
+</body>
+</html>
